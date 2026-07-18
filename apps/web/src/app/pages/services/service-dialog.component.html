@@ -1,0 +1,22 @@
+<section class="form-dialog">
+  <header>
+    <span class="dialog-mark"><fa-icon [icon]="icon" /></span>
+    <span class="eyebrow">Servicio</span>
+    <h2>{{ data.service ? 'Editar servicio' : 'Nuevo servicio' }}</h2>
+    <p>Define precio y duracion para vender con claridad.</p>
+  </header>
+
+  <form (submit)="submit(); $event.preventDefault()">
+    <label>Nombre<input [formField]="serviceForm.name" /></label>
+    <div class="two-col">
+      <label>Precio<input type="number" [formField]="serviceForm.price" /></label>
+      <label>Minutos<input type="number" [formField]="serviceForm.durationMinutes" /></label>
+    </div>
+    <label class="check"><input type="checkbox" [formField]="serviceForm.isActive" /> Activo</label>
+
+    <div class="dialog-actions">
+      <button type="button" class="secondary" (click)="close()">Cancelar</button>
+      <button type="submit" [disabled]="!serviceForm().valid()">Guardar</button>
+    </div>
+  </form>
+</section>

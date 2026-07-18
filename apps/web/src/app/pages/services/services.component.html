@@ -1,0 +1,66 @@
+<div class="toolbar">
+  <div>
+    <h2>Servicios</h2>
+    <p class="muted">Precios y duracion para vender sin improvisar.</p>
+  </div>
+  <button type="button" (click)="create()"><fa-icon [icon]="icons.add" /> Nuevo servicio</button>
+</div>
+@if (services().length) {
+  <section class="panel filters">
+    <div class="filter-grid">
+      <label>
+        Buscar
+        <input type="search" placeholder="Nombre, precio o duracion" [value]="searchTerm()" (input)="updateSearch($event)" />
+      </label>
+      <label>
+        Estado
+        <select [value]="statusFilter()" (change)="updateStatus($event)">
+          <option value="all">Todos</option>
+          <option value="active">Activos</option>
+          <option value="inactive">Inactivos</option>
+        </select>
+      </label>
+    </div>
+    <div class="filter-actions">
+      <span class="results-count">{{ filteredServices().length }} de {{ services().length }} servicios</span>
+      <button type="button" class="secondary" [disabled]="!searchTerm() && statusFilter() === 'all'" (click)="clearFilters()">Limpiar filtros</button>
+    </div>
+  </section>
+}
+<section class="panel table-wrap">
+  @if (services().length) {
+    @if (filteredServices().length) {
+      <table>
+        <thead><tr><th>Nombre</th><th>Precio</th><th>Duracion</th><th>Activo</th><th></th></tr></thead>
+        <tbody>
+          @for (service of filteredServices(); track service.id) {
+            <tr>
+              <td><strong>{{ service.name }}</strong></td>
+              <td>{{ service.price | currency:'COP':'symbol':'1.0-0' }}</td>
+              <td>{{ service.durationMinutes }} min</td>
+              <td><span class="badge" [class.muted]="!service.isActive">{{ service.isActive ? 'Activo' : 'Inactivo' }}</span></td>
+              <td class="actions">
+                <button type="button" class="secondary icon-button" appTooltip="Editar" (click)="edit(service)">
+                  <fa-icon [icon]="icons.edit" />
+                </button>
+                <button type="button" class="danger icon-button" appTooltip="Eliminar" (click)="remove(service.id)">
+                  <fa-icon [icon]="icons.delete" />
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    } @else {
+      <div class="empty-state">
+        <strong>No hay resultados</strong>
+        <span>Ajusta los filtros para ver servicios.</span>
+      </div>
+    }
+  } @else {
+    <div class="empty-state">
+      <strong>No hay servicios todavia</strong>
+      <span>Crea un servicio para que aparezca en las citas.</span>
+    </div>
+  }
+</section>

@@ -1,0 +1,20 @@
+<section class="details-dialog">
+  <header>
+    <span class="dialog-mark"><fa-icon [icon]="icon" /></span>
+    <span class="eyebrow">Detalle de cita</span>
+    <h2>{{ data.appointment.client?.name || 'Cliente' }}</h2>
+    <p>{{ data.appointment.appointmentDate | date:'fullDate' }} - {{ data.appointment.appointmentDate | date:'shortTime' }}</p>
+  </header>
+
+  <dl>
+    <div><dt>Barbero</dt><dd>{{ data.appointment.barber?.name || '-' }}</dd></div>
+    <div><dt>Servicio</dt><dd>{{ data.appointment.service?.name || '-' }}</dd></div>
+    <div><dt>Estado</dt><dd><span class="badge">{{ data.appointment.status }}</span></dd></div>
+    <div><dt>Precio</dt><dd>{{ data.appointment.price | currency:'COP':'symbol':'1.0-0' }}</dd></div>
+    <div class="full"><dt>Notas</dt><dd>{{ data.appointment.notes || 'Sin notas' }}</dd></div>
+  </dl>
+
+  <div class="dialog-actions">
+    <button type="button" (click)="close()">Cerrar</button>
+  </div>
+</section>

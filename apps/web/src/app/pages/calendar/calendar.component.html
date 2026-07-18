@@ -1,0 +1,78 @@
+<div class="toolbar calendar-toolbar">
+  <div>
+    <span class="eyebrow">Agenda diaria</span>
+    <h2>{{ dayLabel() }}</h2>
+    <p class="muted">Haz clic en un espacio libre para crear una cita.</p>
+  </div>
+  <div class="calendar-actions">
+    <button type="button" class="secondary icon-button" (click)="moveDay(-1)" aria-label="Dia anterior">
+      <fa-icon [icon]="icons.prev" />
+    </button>
+    <input type="date" [value]="selectedDate()" (change)="selectedDate.set($any($event.target).value)" />
+    <button type="button" class="secondary icon-button" (click)="moveDay(1)" aria-label="Dia siguiente">
+      <fa-icon [icon]="icons.next" />
+    </button>
+    <button type="button" class="secondary" (click)="setToday()">Hoy</button>
+    <button type="button" class="secondary icon-button" (click)="load()" aria-label="Actualizar">
+      <fa-icon [icon]="icons.refresh" />
+    </button>
+  </div>
+</div>
+
+<section class="panel calendar-panel">
+  @if (activeBarbers().length) {
+    <div class="calendar-summary">
+      <div class="summary-metrics">
+        <div>
+          <strong>{{ dayAppointments().length }}</strong>
+          <span>Citas del día</span>
+        </div>
+        <div>
+          <strong>{{ visibleAppointments().length }}</strong>
+          <span>En esta vista</span>
+        </div>
+      </div>
+      <div class="barber-controls">
+        <label class="barber-search">
+          <span>Buscar barbero</span>
+          <input
+            type="search"
+            placeholder="Escribe un nombre..."
+            [value]="barberQuery()"
+            (input)="updateBarberQuery($any($event.target).value)"
+          />
+        </label>
+        <div class="barber-pagination" aria-label="Paginación de barberos">
+          <button type="button" class="secondary icon-button" (click)="moveBarberPage(-1)" [disabled]="barberPage() === 0" aria-label="Barberos anteriores">
+            <fa-icon [icon]="icons.prev" />
+          </button>
+          <span>{{ barberPage() + 1 }} / {{ barberPageCount() }}</span>
+          <button type="button" class="secondary icon-button" (click)="moveBarberPage(1)" [disabled]="barberPage() >= barberPageCount() - 1" aria-label="Barberos siguientes">
+            <fa-icon [icon]="icons.next" />
+          </button>
+        </div>
+      </div>
+    </div>
+
+    @if (visibleBarbers().length) {
+      <div class="visible-barbers">
+        @for (barber of visibleBarbers(); track barber.id) {
+          <span><i [style.background]="barberColor(barber.id)"></i>{{ barber.name }}</span>
+        }
+      </div>
+      <div class="calendar-shell">
+        <daypilot-calendar [config]="calendarConfig()" [events]="calendarEvents()" />
+      </div>
+    } @else {
+      <div class="empty-state compact-empty">
+        <strong>No encontramos ese barbero</strong>
+        <span>Prueba con otro nombre.</span>
+      </div>
+    }
+  } @else {
+    <div class="empty-state">
+      <strong>No hay barberos activos</strong>
+      <span>Agrega o activa un barbero para ver el calendario.</span>
+    </div>
+  }
+</section>

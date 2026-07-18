@@ -1,0 +1,13 @@
+<div class="toolbar">
+  <h2>Dashboard</h2>
+</div>
+<section class="stats">
+  <article class="panel">
+    <span>Ventas totales</span>
+    <strong>{{ (summary()?.totalSales || 0) | currency:'COP':'symbol':'1.0-0' }}</strong>
+  </article>
+  <article class="panel">
+    <span>Citas completadas</span>
+    <strong>{{ summary()?.appointmentCount || 0 }}</strong>
+  </article>
+</section>

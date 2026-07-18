@@ -1,0 +1,300 @@
+:host {
+  display: grid;
+  gap: 1rem;
+}
+
+h2 {
+  margin: 0;
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  letter-spacing: -0.035em;
+}
+
+.eyebrow {
+  color: var(--primary);
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+}
+
+.calendar-toolbar {
+  align-items: end;
+}
+
+.calendar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  justify-content: flex-end;
+}
+
+.calendar-actions input {
+  width: 170px;
+}
+
+.calendar-panel {
+  display: grid;
+  gap: 1rem;
+  overflow: hidden;
+  padding: 0;
+}
+
+.calendar-summary {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  padding: 1rem 1rem 0;
+}
+
+.summary-metrics {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.summary-metrics > div {
+  display: grid;
+  gap: 0.18rem;
+}
+
+.calendar-summary strong {
+  color: #0f172a;
+  font-size: 1.65rem;
+  line-height: 1;
+}
+
+.calendar-summary span {
+  color: #64748b;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.barber-controls {
+  align-items: end;
+  display: flex;
+  gap: 0.65rem;
+}
+
+.barber-search {
+  gap: 0.25rem;
+  width: min(260px, 38vw);
+}
+
+.barber-search span {
+  font-size: 0.72rem;
+}
+
+.barber-search input {
+  padding-block: 0.62rem;
+}
+
+.barber-pagination {
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.barber-pagination > span {
+  min-width: 3.2rem;
+  text-align: center;
+}
+
+.visible-barbers {
+  border-top: 1px solid #edf2f7;
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0.8rem 1rem 0;
+}
+
+.visible-barbers span {
+  align-items: center;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  color: #334155;
+  display: inline-flex;
+  flex: 0 0 auto;
+  font-size: 0.78rem;
+  font-weight: 800;
+  gap: 0.4rem;
+  padding: 0.32rem 0.62rem;
+}
+
+.visible-barbers i {
+  border-radius: 999px;
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.06);
+  display: inline-block;
+  height: 0.65rem;
+  width: 0.65rem;
+}
+
+.calendar-shell {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(248, 250, 252, 0.96)),
+    #ffffff;
+  border-top: 1px solid #e2e8f0;
+  min-height: 680px;
+  overflow: auto;
+  padding: 0;
+  width: 100%;
+}
+
+.calendar-shell daypilot-calendar {
+  display: block;
+  min-width: 760px;
+}
+
+:host ::ng-deep .calendar_default_main {
+  border: 0;
+  color: #334155;
+  font-family: inherit;
+}
+
+:host ::ng-deep .calendar_default_colheader,
+:host ::ng-deep .calendar_default_corner {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  color: #0f172a;
+  font-weight: 900;
+  position: sticky;
+  top: 0;
+  z-index: 4;
+}
+
+:host ::ng-deep .calendar_default_colheader_inner {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.45rem;
+  height: 100%;
+  justify-content: center;
+}
+
+:host ::ng-deep .barber-dot {
+  border-radius: 999px;
+  display: inline-block;
+  height: 0.6rem;
+  width: 0.6rem;
+}
+
+:host ::ng-deep .calendar_default_rowheader_inner {
+  color: #64748b;
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+:host ::ng-deep .calendar_default_cell {
+  background: #ffffff;
+}
+
+:host ::ng-deep .calendar_default_cell_inner {
+  border-color: #edf2f7;
+}
+
+:host ::ng-deep .calendar_default_cell_business .calendar_default_cell_inner {
+  background: linear-gradient(180deg, rgba(248, 250, 252, 0.32), rgba(255, 255, 255, 0));
+}
+
+:host ::ng-deep .calendar_default_shadow_inner {
+  background: rgba(18, 165, 148, 0.16);
+  border: 1px solid rgba(18, 165, 148, 0.42);
+  border-radius: 12px;
+}
+
+:host ::ng-deep .calendar_default_event {
+  filter: drop-shadow(0 5px 9px rgba(15, 23, 42, 0.14));
+}
+
+:host ::ng-deep .calendar_default_event_inner {
+  border: 0;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24);
+  padding: 0.38rem 0.5rem;
+}
+
+:host ::ng-deep .calendar_default_event_bar {
+  border-radius: 999px;
+  margin-left: 0.25rem;
+  width: 4px;
+}
+
+:host ::ng-deep .calendar-event-title {
+  font-size: 0.88rem;
+  font-weight: 950;
+  line-height: 1.15;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:host ::ng-deep .calendar-event-time {
+  font-size: 0.64rem;
+  font-weight: 850;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  margin-bottom: 0.16rem;
+  opacity: 0.82;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+:host ::ng-deep .calendar-event-meta {
+  font-size: 0.74rem;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-top: 0.2rem;
+  opacity: 0.88;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .calendar-toolbar {
+    align-items: stretch;
+  }
+
+  .calendar-actions {
+    justify-content: flex-start;
+  }
+
+  .calendar-summary {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .barber-controls {
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .barber-search {
+    width: 100%;
+  }
+
+  .summary-metrics {
+    width: 100%;
+  }
+
+  .summary-metrics > div {
+    flex: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .calendar-actions input {
+    flex: 1;
+    width: 150px;
+  }
+
+  .calendar-actions .secondary:not(.icon-button) {
+    order: -1;
+  }
+
+  .calendar-summary {
+    padding-inline: 0.8rem;
+  }
+}

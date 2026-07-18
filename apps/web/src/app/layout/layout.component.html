@@ -1,0 +1,28 @@
+<div class="shell">
+  <aside>
+    <div class="brand">
+      <span class="brand-mark"><fa-icon [icon]="icons.brand" /></span>
+      <div>
+        <h1>{{auth.currentUser()?.business?.name}}</h1>
+        <small>Studio manager</small>
+      </div>
+    </div>
+    <nav>
+      <a routerLink="/dashboard" routerLinkActive="active"><span><fa-icon [icon]="icons.dashboard" /></span>Dashboard</a>
+      <a routerLink="/clients" routerLinkActive="active"><span><fa-icon [icon]="icons.clients" /></span>Clientes</a>
+      <a routerLink="/barbers" routerLinkActive="active"><span><fa-icon [icon]="icons.barbers" /></span>Barberos</a>
+      <a routerLink="/services" routerLinkActive="active"><span><fa-icon [icon]="icons.services" /></span>Servicios</a>
+      <a routerLink="/appointments" routerLinkActive="active"><span><fa-icon [icon]="icons.appointments" /></span>Citas</a>
+      <a routerLink="/calendar" routerLinkActive="active"><span><fa-icon [icon]="icons.calendar" /></span>Calendario</a>
+      <a routerLink="/reports" routerLinkActive="active"><span><fa-icon [icon]="icons.reports" /></span>Reportes</a>
+      <a routerLink="/settings" routerLinkActive="active"><span><fa-icon [icon]="icons.settings" /></span>Configuración</a>
+    </nav>
+    <button class="secondary logout" type="button" (click)="logout()">
+      <fa-icon [icon]="icons.logout" />
+      Salir
+    </button>
+  </aside>
+  <main>
+    <router-outlet />
+  </main>
+</div>

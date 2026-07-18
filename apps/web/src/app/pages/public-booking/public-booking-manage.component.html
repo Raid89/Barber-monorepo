@@ -1,0 +1,54 @@
+<main class="booking-page">
+  <header class="public-header">
+    <a class="brand" href="/">B</a>
+    <span>Gestionar reserva</span>
+  </header>
+
+  @if (loading()) {
+    <section class="state-card"><span class="spinner"></span><strong>Cargando reserva...</strong></section>
+  } @else if (!booking()) {
+    <section class="state-card error-card"><strong>Reserva no disponible</strong><p>{{ error() }}</p></section>
+  } @else {
+    <section class="success-card manage-card">
+      <span class="eyebrow">{{ booking()!.businessName }}</span>
+      <h1>Gestiona tu cita</h1>
+      <dl>
+        <div><dt>Fecha actual</dt><dd>{{ booking()!.appointmentDate | date:'EEEE, d MMMM · h:mm a':'America/Bogota':'es-CO' }}</dd></div>
+        <div><dt>Cliente</dt><dd>{{ booking()!.client.name }}</dd></div>
+        <div><dt>Barbero</dt><dd>{{ booking()!.barber.name }}</dd></div>
+        <div><dt>Servicio</dt><dd>{{ booking()!.service.name }} · {{ booking()!.service.price | currency:'COP':'symbol':'1.0-0' }}</dd></div>
+        <div><dt>Estado</dt><dd>{{ booking()!.status }}</dd></div>
+      </dl>
+
+      @if (success()) { <p class="form-success">{{ success() }}</p> }
+      @if (error()) { <p class="form-error">{{ error() }}</p> }
+
+      @if (booking()!.canModify) {
+        <form class="manage-form" (submit)="reschedule(); $event.preventDefault()">
+          <div class="section-title"><span>01</span><div><h2>Reprogramar</h2><p>Elige un nuevo horario disponible para esta misma cita.</p></div></div>
+          <label class="date-field">Fecha
+            <input type="date" [min]="today" [max]="maxDate" [value]="date()" (change)="updateDate($any($event.target).value)" />
+          </label>
+          <div class="slots" aria-live="polite">
+            @if (loadingSlots()) {
+              <span class="slots-message">Consultando disponibilidad...</span>
+            } @else if (slots().length) {
+              @for (slot of slots(); track slot) {
+                <button type="button" class="slot" [class.selected]="selectedSlot() === slot" (click)="selectedSlot.set(slot)">{{ slot | date:'h:mm a':'America/Bogota':'es-CO' }}</button>
+              }
+            } @else {
+              <span class="slots-message">No hay horarios libres este día.</span>
+            }
+          </div>
+          <div class="modal-actions manage-actions">
+            <button type="button" class="secondary danger" (click)="cancel()" [disabled]="submitting()">Cancelar cita</button>
+            <button type="button" class="secondary" (click)="confirm()" [disabled]="submitting() || booking()!.status === 'confirmed'">Confirmar</button>
+            <button type="submit" [disabled]="!canSubmit()">{{ submitting() ? 'Guardando...' : 'Reprogramar' }}</button>
+          </div>
+        </form>
+      } @else {
+        <p class="slots-message">Esta cita ya no se puede modificar desde el enlace público.</p>
+      }
+    </section>
+  }
+</main>

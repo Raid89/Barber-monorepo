@@ -1,0 +1,23 @@
+.auth {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background:
+    linear-gradient(135deg, rgba(16, 24, 32, 0.82), rgba(23, 107, 135, 0.55)),
+    radial-gradient(circle at 20% 18%, rgba(244, 184, 96, 0.28), transparent 20rem),
+    radial-gradient(circle at 85% 84%, rgba(18, 165, 148, 0.28), transparent 22rem);
+}
+
+form {
+  width: min(460px, 100%);
+  display: grid;
+  gap: 1rem;
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 30px 90px rgba(16, 24, 32, 0.28);
+}
+
+h1 {
+  margin: 0;
+  font-size: 2rem;
+}

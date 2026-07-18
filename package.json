@@ -1,0 +1,21 @@
+{
+  "name": "barber-saas",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MVP SaaS multiempresa para gestion de barberias",
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "dev:web": "pnpm --filter @barber-saas/web dev",
+    "dev:api": "pnpm --filter @barber-saas/api dev",
+    "build": "pnpm -r build",
+    "build:web": "pnpm --filter @barber-saas/web build",
+    "build:api": "pnpm --filter @barber-saas/api build",
+    "lint": "pnpm -r lint",
+    "prisma:migrate": "pnpm --filter @barber-saas/api prisma:migrate",
+    "prisma:seed": "pnpm --filter @barber-saas/api prisma:seed"
+  },
+  "packageManager": "pnpm@11.5.0",
+  "engines": {
+    "node": ">=22"
+  }
+}

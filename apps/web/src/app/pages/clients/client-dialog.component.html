@@ -1,0 +1,20 @@
+<section class="form-dialog">
+  <header>
+    <span class="dialog-mark"><fa-icon [icon]="icon" /></span>
+    <span class="eyebrow">Cliente</span>
+    <h2>{{ data.client ? 'Editar cliente' : 'Nuevo cliente' }}</h2>
+    <p>Guarda telefono y notas para reconocer mejor cada visita.</p>
+  </header>
+
+  <form (submit)="submit(); $event.preventDefault()">
+    <label>Nombre<input [formField]="clientForm.name" /></label>
+    <label>Telefono<input [formField]="clientForm.phone" /></label>
+    <label>Email<input type="email" [formField]="clientForm.email" /></label>
+    <label>Notas<textarea rows="3" [formField]="clientForm.notes"></textarea></label>
+
+    <div class="dialog-actions">
+      <button type="button" class="secondary" (click)="close()">Cancelar</button>
+      <button type="submit" [disabled]="!clientForm().valid()">Guardar</button>
+    </div>
+  </form>
+</section>

@@ -1,0 +1,72 @@
+<div class="toolbar">
+  <div><h2>Configuración</h2><p class="muted">Reservas públicas y privacidad del negocio.</p></div>
+</div>
+
+@if (!loading()) {
+  <section class="settings-grid">
+    <article class="panel booking-link-card">
+      <span class="eyebrow">Página pública</span>
+      <h3>Comparte tu agenda</h3>
+      <p>Los clientes podrán elegir únicamente horarios disponibles.</p>
+      <div class="url-box"><code>{{ bookingUrl() }}</code><button type="button" (click)="copyLink()">Copiar enlace</button></div>
+      <a [href]="bookingUrl()" target="_blank" rel="noopener">Abrir página de reservas ↗</a>
+    </article>
+
+    <form class="panel" (submit)="savePrivacy(); $event.preventDefault()">
+      <span class="eyebrow">Datos personales</span>
+      <h3>Canal de privacidad</h3>
+      <p>Estos datos aparecen en la política para que el cliente pueda ejercer sus derechos.</p>
+      <label>Correo de privacidad<input type="email" [value]="business().privacyEmail" (input)="update('privacyEmail', $any($event.target).value)" /></label>
+      <label>Teléfono del negocio<input type="tel" [value]="business().privacyPhone" (input)="update('privacyPhone', $any($event.target).value)" /></label>
+      <button type="submit" [disabled]="!business().privacyEmail || !business().privacyPhone || saving()">{{ saving() ? 'Guardando…' : 'Guardar cambios' }}</button>
+    </form>
+
+    <form class="panel" (submit)="saveReminders(); $event.preventDefault()">
+      <span class="eyebrow">Recordatorios</span>
+      <h3>Correo automático</h3>
+      <p>Envía un recordatorio cuando falten estas horas para la cita. Puedes usar 1, 2, 24, 72 o el valor que prefieras.</p>
+      <label>
+        Horas antes de la cita
+        <input type="number" min="1" max="720" step="1" [value]="business().reminderHoursBefore" (input)="update('reminderHoursBefore', $any($event.target).valueAsNumber)" />
+      </label>
+      <button type="submit" [disabled]="saving()">{{ saving() ? 'Guardando…' : 'Guardar recordatorio' }}</button>
+    </form>
+
+    <form class="panel theme-panel" (submit)="saveTheme(); $event.preventDefault()">
+      <span class="eyebrow">Personalización</span>
+      <h3>Colores de reservas</h3>
+      <p>Ajusta la página pública para que se sienta como tu barbería.</p>
+
+      <div class="theme-preview" [style.--preview-primary]="business().bookingPrimaryColor" [style.--preview-accent]="business().bookingAccentColor" [style.--preview-bg]="business().bookingBackgroundColor">
+        <span>{{ business().name || 'Tu barbería' }}</span>
+        <strong>Tu próximo corte, sin esperas.</strong>
+        <button type="button">Agendar</button>
+      </div>
+
+      <div class="color-grid">
+        <label>
+          Principal
+          <span class="color-field">
+            <input type="color" [value]="business().bookingPrimaryColor" (input)="update('bookingPrimaryColor', $any($event.target).value)" />
+            <input type="text" maxlength="7" [value]="business().bookingPrimaryColor" (input)="update('bookingPrimaryColor', $any($event.target).value)" />
+          </span>
+        </label>
+        <label>
+          Acento
+          <span class="color-field">
+            <input type="color" [value]="business().bookingAccentColor" (input)="update('bookingAccentColor', $any($event.target).value)" />
+            <input type="text" maxlength="7" [value]="business().bookingAccentColor" (input)="update('bookingAccentColor', $any($event.target).value)" />
+          </span>
+        </label>
+        <label>
+          Fondo
+          <span class="color-field">
+            <input type="color" [value]="business().bookingBackgroundColor" (input)="update('bookingBackgroundColor', $any($event.target).value)" />
+            <input type="text" maxlength="7" [value]="business().bookingBackgroundColor" (input)="update('bookingBackgroundColor', $any($event.target).value)" />
+          </span>
+        </label>
+      </div>
+      <button type="submit" [disabled]="saving()">{{ saving() ? 'Guardando…' : 'Guardar colores' }}</button>
+    </form>
+  </section>
+}

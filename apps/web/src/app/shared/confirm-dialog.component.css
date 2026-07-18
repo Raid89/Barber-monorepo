@@ -1,0 +1,56 @@
+.dialog {
+  width: min(440px, 100%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 30px 80px rgba(16, 24, 32, 0.32);
+  padding: 1.25rem;
+  animation: dialog-in 180ms ease-out both;
+}
+
+.dialog-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #d7f7ef, #e7f1ff);
+  color: #0f526a;
+  margin-bottom: 1rem;
+}
+
+.dialog-icon.danger {
+  background: linear-gradient(135deg, #ffe4d6, #fff1ed);
+  color: #c2410c;
+}
+
+h2 {
+  margin: 0 0 0.45rem;
+  font-size: 1.15rem;
+}
+
+p {
+  margin: 0;
+  color: #617085;
+  line-height: 1.55;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}

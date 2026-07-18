@@ -1,0 +1,96 @@
+<div class="toolbar">
+  <div>
+    <h2>Citas</h2>
+    <p class="muted">Agenda diaria con cliente, barbero, servicio y estado.</p>
+  </div>
+  <button type="button" (click)="create()"><fa-icon [icon]="icons.add" /> Nueva cita</button>
+</div>
+@if (appointments().length) {
+  <section class="panel filters">
+    <div class="filter-grid">
+      <label>
+        Buscar
+        <input type="search" placeholder="Cliente, barbero, servicio o nota" [value]="searchTerm()" (input)="updateSearch($event)" />
+      </label>
+      <label>
+        Estado
+        <select [value]="statusFilter()" (change)="updateStatus($event)">
+          <option value="all">Todos</option>
+          <option value="pending">Pendientes</option>
+          <option value="confirmed">Confirmadas</option>
+          <option value="completed">Completadas</option>
+          <option value="cancelled">Canceladas</option>
+        </select>
+      </label>
+      <label>
+        Barbero
+        <select [value]="barberFilter()" (change)="updateBarber($event)">
+          <option value="all">Todos</option>
+          @for (barber of barbers(); track barber.id) {
+            <option [value]="barber.id">{{ barber.name }}</option>
+          }
+        </select>
+      </label>
+      <label>
+        Servicio
+        <select [value]="serviceFilter()" (change)="updateService($event)">
+          <option value="all">Todos</option>
+          @for (service of services(); track service.id) {
+            <option [value]="service.id">{{ service.name }}</option>
+          }
+        </select>
+      </label>
+      <label>
+        Desde
+        <input type="date" [value]="dateFrom()" (input)="updateDateFrom($event)" />
+      </label>
+      <label>
+        Hasta
+        <input type="date" [value]="dateTo()" (input)="updateDateTo($event)" />
+      </label>
+    </div>
+    <div class="filter-actions">
+      <span class="results-count">{{ filteredAppointments().length }} de {{ appointments().length }} citas</span>
+      <button type="button" class="secondary" [disabled]="!hasFilters()" (click)="clearFilters()">Limpiar filtros</button>
+    </div>
+  </section>
+}
+<section class="panel table-wrap">
+  @if (appointments().length) {
+    @if (filteredAppointments().length) {
+      <table>
+        <thead><tr><th>Fecha</th><th>Cliente</th><th>Barbero</th><th>Servicio</th><th>Estado</th><th>Precio</th><th></th></tr></thead>
+        <tbody>
+          @for (appointment of filteredAppointments(); track appointment.id) {
+            <tr>
+              <td>{{ appointment.appointmentDate | date:'medium' }}</td>
+              <td><strong>{{ appointment.client?.name || '-' }}</strong></td>
+              <td>{{ appointment.barber?.name || '-' }}</td>
+              <td>{{ appointment.service?.name || '-' }}</td>
+              <td><span class="badge">{{ appointment.status }}</span></td>
+              <td>{{ appointment.price | currency:'COP':'symbol':'1.0-0' }}</td>
+              <td class="actions">
+                <button type="button" class="secondary icon-button" appTooltip="Editar" (click)="edit(appointment)">
+                  <fa-icon [icon]="icons.edit" />
+                </button>
+                <button type="button" class="danger icon-button" appTooltip="Eliminar" (click)="remove(appointment.id)">
+                  <fa-icon [icon]="icons.delete" />
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    } @else {
+      <div class="empty-state">
+        <strong>No hay resultados</strong>
+        <span>Ajusta los filtros para ver citas.</span>
+      </div>
+    }
+  } @else {
+    <div class="empty-state">
+      <strong>No hay citas todavia</strong>
+      <span>Crea clientes, barberos y servicios para llenar la agenda.</span>
+    </div>
+  }
+</section>

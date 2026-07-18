@@ -1,0 +1,66 @@
+<div class="toolbar">
+  <div>
+    <h2>Barberos</h2>
+    <p class="muted">Equipo disponible para citas y servicios.</p>
+  </div>
+  <button type="button" (click)="create()"><fa-icon [icon]="icons.add" /> Nuevo barbero</button>
+</div>
+@if (barbers().length) {
+  <section class="panel filters">
+    <div class="filter-grid">
+      <label>
+        Buscar
+        <input type="search" placeholder="Nombre o telefono" [value]="searchTerm()" (input)="updateSearch($event)" />
+      </label>
+      <label>
+        Estado
+        <select [value]="statusFilter()" (change)="updateStatus($event)">
+          <option value="all">Todos</option>
+          <option value="active">Activos</option>
+          <option value="inactive">Inactivos</option>
+        </select>
+      </label>
+    </div>
+    <div class="filter-actions">
+      <span class="results-count">{{ filteredBarbers().length }} de {{ barbers().length }} barberos</span>
+      <button type="button" class="secondary" [disabled]="!searchTerm() && statusFilter() === 'all'" (click)="clearFilters()">Limpiar filtros</button>
+    </div>
+  </section>
+}
+<section class="panel table-wrap">
+  @if (barbers().length) {
+    @if (filteredBarbers().length) {
+      <table>
+        <thead><tr><th>Nombre</th><th>Telefono</th><th>Horario</th><th>Activo</th><th></th></tr></thead>
+        <tbody>
+          @for (barber of filteredBarbers(); track barber.id) {
+            <tr>
+              <td><strong>{{ barber.name }}</strong></td>
+              <td>{{ barber.phone || '-' }}</td>
+              <td>{{ barber.availability?.length ? 'Personalizado' : 'Horario estándar' }}</td>
+              <td><span class="badge" [class.muted]="!barber.isActive">{{ barber.isActive ? 'Activo' : 'Inactivo' }}</span></td>
+              <td class="actions">
+                <button type="button" class="secondary icon-button" appTooltip="Editar" (click)="edit(barber)">
+                  <fa-icon [icon]="icons.edit" />
+                </button>
+                <button type="button" class="danger icon-button" appTooltip="Eliminar" (click)="remove(barber.id)">
+                  <fa-icon [icon]="icons.delete" />
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    } @else {
+      <div class="empty-state">
+        <strong>No hay resultados</strong>
+        <span>Ajusta los filtros para ver barberos.</span>
+      </div>
+    }
+  } @else {
+    <div class="empty-state">
+      <strong>No hay barberos todavia</strong>
+      <span>Agrega tu equipo para empezar a vender citas.</span>
+    </div>
+  }
+</section>

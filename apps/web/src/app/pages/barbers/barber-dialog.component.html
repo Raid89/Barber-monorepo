@@ -1,0 +1,49 @@
+<section class="form-dialog">
+  <header>
+    <span class="dialog-mark"><fa-icon [icon]="icon" /></span>
+    <span class="eyebrow">Equipo</span>
+    <h2>{{ data.barber ? 'Editar barbero' : 'Nuevo barbero' }}</h2>
+    <p>Manten tu equipo listo para asignarlo a citas.</p>
+  </header>
+
+  <form (submit)="submit(); $event.preventDefault()">
+    <label>Nombre<input [formField]="barberForm.name" /></label>
+    <label>Telefono<input [formField]="barberForm.phone" /></label>
+    <label class="check"><input type="checkbox" [formField]="barberForm.isActive" /> Activo</label>
+
+    <fieldset>
+      <legend>Horario semanal</legend>
+      <p class="schedule-help">Define cuándo podrán reservar los clientes. Las citas deben terminar antes de la hora de salida.</p>
+      <div class="schedule-list">
+        @for (day of days; track day.value) {
+          <div class="schedule-row" [class.disabled]="!scheduleFor(day.value).enabled">
+            <label class="day-toggle">
+              <input
+                type="checkbox"
+                [checked]="scheduleFor(day.value).enabled"
+                (change)="updateSchedule(day.value, 'enabled', $any($event.target).checked)"
+              />
+              <span>{{ day.label }}</span>
+            </label>
+            <label>
+              <span>Desde</span>
+              <input type="time" [disabled]="!scheduleFor(day.value).enabled" [value]="scheduleFor(day.value).startTime" (change)="updateSchedule(day.value, 'startTime', $any($event.target).value)" />
+            </label>
+            <label>
+              <span>Hasta</span>
+              <input type="time" [disabled]="!scheduleFor(day.value).enabled" [value]="scheduleFor(day.value).endTime" (change)="updateSchedule(day.value, 'endTime', $any($event.target).value)" />
+            </label>
+          </div>
+        }
+      </div>
+      @if (!scheduleIsValid()) {
+        <span class="schedule-error">La hora final debe ser posterior a la inicial.</span>
+      }
+    </fieldset>
+
+    <div class="dialog-actions">
+      <button type="button" class="secondary" (click)="close()">Cancelar</button>
+      <button type="submit" [disabled]="!barberForm().valid() || !scheduleIsValid()">Guardar</button>
+    </div>
+  </form>
+</section>

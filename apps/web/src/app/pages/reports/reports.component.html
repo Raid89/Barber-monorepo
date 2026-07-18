@@ -1,0 +1,87 @@
+<div class="toolbar">
+  <div>
+    <h2>Reportes</h2>
+    <p>{{ rangeLabel() }}</p>
+  </div>
+  <div class="range-actions">
+    <label>Desde<input type="date" [value]="from()" (change)="updateFrom($event)" /></label>
+    <label>Hasta<input type="date" [value]="to()" (change)="updateTo($event)" /></label>
+    <button type="button" (click)="load()" [disabled]="loading()">{{ loading() ? 'Cargando...' : 'Actualizar' }}</button>
+  </div>
+</div>
+<section class="stats">
+  <article class="panel"><span>Ventas totales</span><strong>{{ (summary()?.totalSales || 0) | currency:'COP':'symbol':'1.0-0' }}</strong></article>
+  <article class="panel"><span>Citas completadas</span><strong>{{ summary()?.appointmentCount || 0 }}</strong></article>
+  <article class="panel"><span>Citas creadas</span><strong>{{ summary()?.totalAppointments || 0 }}</strong></article>
+  <article class="panel"><span>Ticket promedio</span><strong>{{ (summary()?.averageTicket || 0) | currency:'COP':'symbol':'1.0-0' }}</strong></article>
+</section>
+<section class="charts">
+  <div class="panel chart-card wide">
+    <h3>Ingresos diarios</h3>
+    <div class="chart-box">
+      <canvas baseChart [type]="'line'" [data]="dailyRevenueChart()" [options]="chartOptions"></canvas>
+    </div>
+  </div>
+  <div class="panel chart-card">
+    <h3>Estado de citas</h3>
+    <div class="chart-box">
+      <canvas baseChart [type]="'doughnut'" [data]="statusChart()"></canvas>
+    </div>
+  </div>
+  <div class="panel chart-card">
+    <h3>Top servicios</h3>
+    <div class="chart-box">
+      <canvas baseChart [type]="'bar'" [data]="serviceChart()" [options]="chartOptions"></canvas>
+    </div>
+  </div>
+  <div class="panel chart-card">
+    <h3>Top barberos</h3>
+    <div class="chart-box">
+      <canvas baseChart [type]="'bar'" [data]="barberChart()" [options]="chartOptions"></canvas>
+    </div>
+  </div>
+</section>
+<section class="grid">
+  <div class="panel">
+    <h3>Ingresos por servicio</h3>
+    @if ((summary()?.revenueByService || []).length) {
+      <div class="report-filter">
+        <label>
+          Buscar
+          <input type="search" placeholder="Servicio" [value]="serviceSearch()" (input)="updateServiceSearch($event)" />
+        </label>
+        <button type="button" class="secondary" [disabled]="!serviceSearch()" (click)="clearServiceFilter()">Limpiar</button>
+      </div>
+    }
+    <table>
+      <tbody>
+        @for (item of filteredRevenueByService(); track item.serviceId) {
+          <tr><td>{{ item.serviceName }}</td><td>{{ item.total | currency:'COP':'symbol':'1.0-0' }}</td></tr>
+        } @empty {
+          <tr><td colspan="2">No hay resultados</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <div class="panel">
+    <h3>Ingresos por barbero</h3>
+    @if ((summary()?.revenueByBarber || []).length) {
+      <div class="report-filter">
+        <label>
+          Buscar
+          <input type="search" placeholder="Barbero" [value]="barberSearch()" (input)="updateBarberSearch($event)" />
+        </label>
+        <button type="button" class="secondary" [disabled]="!barberSearch()" (click)="clearBarberFilter()">Limpiar</button>
+      </div>
+    }
+    <table>
+      <tbody>
+        @for (item of filteredRevenueByBarber(); track item.barberId) {
+          <tr><td>{{ item.barberName }}</td><td>{{ item.total | currency:'COP':'symbol':'1.0-0' }}</td></tr>
+        } @empty {
+          <tr><td colspan="2">No hay resultados</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

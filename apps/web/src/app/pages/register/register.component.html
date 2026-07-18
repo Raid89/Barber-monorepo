@@ -1,0 +1,15 @@
+<section class="auth">
+  <form class="panel" (submit)="submit(); $event.preventDefault()">
+    <h1>Registrar negocio</h1>
+    <label>Negocio<input [formField]="registerForm.businessName" /></label>
+    <label>Tu nombre<input [formField]="registerForm.name" /></label>
+    <label>Email<input type="email" [formField]="registerForm.email" /></label>
+    <label>Teléfono del negocio<input type="tel" [formField]="registerForm.phone" /></label>
+    <label>Password<input type="password" [formField]="registerForm.password" /></label>
+    <button type="submit" [disabled]="!registerForm().valid() || loading()">Crear cuenta</button>
+    <a routerLink="/login">Ya tengo cuenta</a>
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+  </form>
+</section>

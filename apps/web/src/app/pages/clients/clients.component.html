@@ -1,0 +1,57 @@
+<div class="toolbar">
+  <div>
+    <h2>Clientes</h2>
+    <p class="muted">Contactos y notas para reconocer a tus clientes frecuentes.</p>
+  </div>
+  <button type="button" (click)="create()"><fa-icon [icon]="icons.add" /> Nuevo cliente</button>
+</div>
+@if (clients().length) {
+  <section class="panel filters">
+    <div class="filter-grid">
+      <label>
+        Buscar
+        <input type="search" placeholder="Nombre, telefono o notas" [value]="searchTerm()" (input)="updateSearch($event)" />
+      </label>
+    </div>
+    <div class="filter-actions">
+      <span class="results-count">{{ filteredClients().length }} de {{ clients().length }} clientes</span>
+      <button type="button" class="secondary" [disabled]="!searchTerm()" (click)="clearFilters()">Limpiar filtros</button>
+    </div>
+  </section>
+}
+<section class="panel table-wrap">
+  @if (clients().length) {
+    @if (filteredClients().length) {
+      <table>
+        <thead><tr><th>Nombre</th><th>Telefono</th><th>Notas</th><th></th></tr></thead>
+        <tbody>
+          @for (client of filteredClients(); track client.id) {
+            <tr>
+              <td><strong>{{ client.name }}</strong></td>
+              <td>{{ client.phone || '-' }}</td>
+              <td>{{ client.notes || '-' }}</td>
+              <td class="actions">
+                <button type="button" class="secondary icon-button" appTooltip="Editar" (click)="edit(client)">
+                  <fa-icon [icon]="icons.edit" />
+                </button>
+                <button type="button" class="danger icon-button" appTooltip="Eliminar" (click)="remove(client.id)">
+                  <fa-icon [icon]="icons.delete" />
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    } @else {
+      <div class="empty-state">
+        <strong>No hay resultados</strong>
+        <span>Ajusta la busqueda para ver clientes.</span>
+      </div>
+    }
+  } @else {
+    <div class="empty-state">
+      <strong>No hay clientes todavia</strong>
+      <span>Crea el primero para poder agendar citas.</span>
+    </div>
+  }
+</section>

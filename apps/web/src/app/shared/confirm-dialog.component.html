@@ -1,0 +1,19 @@
+<section class="dialog" role="dialog" aria-modal="true">
+  <div class="dialog-icon" [class.danger]="data.tone === 'danger'">
+    <fa-icon [icon]="icon" />
+  </div>
+  <h2>{{ data.title }}</h2>
+  <p>{{ data.message }}</p>
+  <div class="dialog-actions">
+    <button type="button" class="secondary" (click)="close(false)">
+      {{ data.cancelText || 'Cancelar' }}
+    </button>
+    <button
+      type="button"
+      [class.danger]="data.tone === 'danger'"
+      (click)="close(true)"
+    >
+      {{ data.confirmText || 'Confirmar' }}
+    </button>
+  </div>
+</section>

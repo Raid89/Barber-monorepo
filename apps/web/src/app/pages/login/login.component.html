@@ -1,0 +1,13 @@
+<section class="auth">
+  <form class="panel" (submit)="submit(); $event.preventDefault()">
+    <h1>Ingresar</h1>
+    <label>Email<input type="email" [formField]="loginForm.email" /></label>
+    <label>Password<input type="password" [formField]="loginForm.password" /></label>
+    <button type="submit" [disabled]="!loginForm().valid() || loading()">Entrar</button>
+    <p class="muted">Demo: admin&#64;demo.com / Admin123*</p>
+    <a routerLink="/register">Crear negocio</a>
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+  </form>
+</section>

@@ -1,0 +1,59 @@
+:host { display: grid; gap: 1rem; }
+h2, h3 { margin: 0; }
+.settings-grid { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.panel { align-content: start; display: grid; gap: .9rem; }
+.eyebrow { color: var(--primary); font-size: .72rem; font-weight: 900; letter-spacing: .11em; text-transform: uppercase; }
+p { color: var(--muted); line-height: 1.55; margin: 0; }
+.booking-link-card { background: linear-gradient(145deg, #fff, #eef8f6); }
+.url-box { align-items: center; background: #f5f8f9; border: 1px solid var(--line); border-radius: 12px; display: flex; gap: .7rem; padding: .55rem; }
+code { color: #304259; flex: 1; font-size: .78rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.url-box button { flex: 0 0 auto; }
+a { color: var(--primary); font-size: .86rem; font-weight: 850; }
+.theme-panel { grid-column: 1 / -1; }
+.theme-preview {
+  background: var(--preview-bg);
+  border: 1px solid rgba(22, 30, 36, .12);
+  border-radius: 14px;
+  color: var(--preview-primary);
+  display: grid;
+  gap: .65rem;
+  max-width: 520px;
+  padding: 1.1rem;
+}
+.theme-preview span {
+  color: var(--preview-accent);
+  font-size: .72rem;
+  font-weight: 900;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.theme-preview strong {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.6rem, 4vw, 2.35rem);
+  font-weight: 500;
+  line-height: 1;
+}
+.theme-preview button {
+  background: var(--preview-primary);
+  color: #fff;
+  justify-self: start;
+}
+.color-grid {
+  display: grid;
+  gap: .8rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.color-field {
+  align-items: center;
+  display: grid;
+  gap: .55rem;
+  grid-template-columns: 44px minmax(0, 1fr);
+  margin-top: .35rem;
+}
+.color-field input[type="color"] {
+  height: 42px;
+  min-height: 42px;
+  padding: .2rem;
+}
+@media (max-width: 760px) { .settings-grid { grid-template-columns: 1fr; } .url-box { align-items: stretch; flex-direction: column; } }
+@media (max-width: 760px) { .color-grid { grid-template-columns: 1fr; } }

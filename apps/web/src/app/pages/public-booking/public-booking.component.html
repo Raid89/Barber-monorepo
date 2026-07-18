@@ -1,0 +1,115 @@
+<main class="booking-page">
+  <header class="public-header">
+    <a class="brand" href="/">B</a>
+    <span>Reservas en línea</span>
+  </header>
+
+  @if (loading()) {
+    <section class="state-card"><span class="spinner"></span><strong>Cargando agenda…</strong></section>
+  } @else if (!config()) {
+    <section class="state-card error-card"><strong>Página no disponible</strong><p>{{ error() }}</p></section>
+  } @else if (result(); as booking) {
+    <section class="success-card">
+      <span class="success-mark">✓</span>
+      <span class="eyebrow">Reserva confirmada</span>
+      <h1>¡Te esperamos, {{ form().name }}!</h1>
+      <p>Tu cita en {{ booking.businessName }} quedó agendada.</p>
+      <dl>
+        <div><dt>Fecha y hora</dt><dd>{{ booking.appointmentDate | date:'EEEE, d MMMM · h:mm a':'America/Bogota':'es-CO' }}</dd></div>
+        <div><dt>Barbero</dt><dd>{{ booking.barber.name }}</dd></div>
+        <div><dt>Servicio</dt><dd>{{ booking.service.name }}</dd></div>
+      </dl>
+      <p class="manage-note">Guarda este enlace para reprogramar o cancelar tu cita:</p>
+      <a class="manage-link" [href]="manageUrl()">{{ manageUrl() }}</a>
+      <button class="secondary" type="button" (click)="copyManageLink()">Copiar enlace</button>
+      <button type="button" (click)="reset()">Agendar otra cita</button>
+    </section>
+  } @else {
+    <section class="hero">
+      <span class="eyebrow">{{ config()!.business.name }}</span>
+      <h1>Tu próximo corte,<br /><em>sin esperas.</em></h1>
+      <p>Elige el servicio, tu barbero y una hora disponible. Confirmar toma menos de un minuto.</p>
+    </section>
+
+    <form class="booking-card" (submit)="review(); $event.preventDefault()">
+      <div class="section-title"><span>01</span><div><h2>¿Qué servicio quieres?</h2><p>Selecciona quién te atenderá y qué vas a realizarte.</p></div></div>
+      <div class="two-columns">
+        <label>Servicio
+          <select [value]="form().serviceId" (change)="update('serviceId', $any($event.target).value)">
+            @for (service of config()!.services; track service.id) {
+              <option [value]="service.id">{{ service.name }} · {{ service.price | currency:'COP':'symbol':'1.0-0' }}</option>
+            }
+          </select>
+        </label>
+        <label>Barbero
+          <select [value]="form().barberId" (change)="update('barberId', $any($event.target).value)">
+            @for (barber of config()!.barbers; track barber.id) { <option [value]="barber.id">{{ barber.name }}</option> }
+          </select>
+        </label>
+      </div>
+
+      <div class="section-title"><span>02</span><div><h2>Elige fecha y hora</h2><p>Solo mostramos horarios realmente disponibles.</p></div></div>
+      <label class="date-field">Fecha
+        <input type="date" [min]="today" [max]="maxDate" [value]="form().date" (change)="update('date', $any($event.target).value)" />
+      </label>
+      <div class="slots" aria-live="polite">
+        @if (loadingSlots()) {
+          <span class="slots-message">Consultando disponibilidad…</span>
+        } @else if (slots().length) {
+          @for (slot of slots(); track slot) {
+            <button type="button" class="slot" [class.selected]="form().appointmentDate === slot" (click)="update('appointmentDate', slot)">{{ slot | date:'h:mm a':'America/Bogota':'es-CO' }}</button>
+          }
+        } @else {
+          <span class="slots-message">No hay horarios libres este día. Prueba con otra fecha.</span>
+        }
+      </div>
+
+      <div class="section-title"><span>03</span><div><h2>Tus datos</h2><p>Los usaremos para gestionar esta cita.</p></div></div>
+      <div class="two-columns">
+        <label>Nombre completo<input autocomplete="name" placeholder="Ej. Carlos Pérez" [value]="form().name" (input)="update('name', $any($event.target).value)" /></label>
+        <label>Teléfono<input type="tel" autocomplete="tel" placeholder="Ej. 300 123 4567" [value]="form().phone" (input)="update('phone', $any($event.target).value)" /></label>
+      </div>
+      <label class="email-field">Email<input type="email" autocomplete="email" placeholder="Ej. cliente@email.com" [value]="form().email" (input)="update('email', $any($event.target).value)" /></label>
+
+      <label class="consent">
+        <input type="checkbox" [checked]="form().dataConsent" (change)="update('dataConsent', $any($event.target).checked)" />
+        <span>Autorizo a {{ config()!.business.name }} a tratar mi nombre, teléfono y email para gestionar la cita, enviarme confirmaciones, contactarme sobre ella y conservar el soporte de la reserva. Conozco mis derechos a consultar, actualizar, rectificar y solicitar la supresión de mis datos. <button type="button" class="text-button" (click)="policyOpen.set(true)">Leer política de tratamiento</button>.</span>
+      </label>
+
+      @if (error()) { <p class="form-error">{{ error() }}</p> }
+      <button class="submit-button" type="submit" [disabled]="!valid()">Revisar y agendar <span>→</span></button>
+    </form>
+  }
+</main>
+
+@if (confirmationOpen()) {
+  <div class="modal-backdrop" (click)="confirmationOpen.set(false)">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title" (click)="$event.stopPropagation()">
+      <span class="modal-mark">✂</span><span class="eyebrow">Confirma tu cita</span>
+      <h2 id="confirm-title">¿Todo correcto?</h2>
+      <dl>
+        <div><dt>Servicio</dt><dd>{{ selectedService()?.name }}</dd></div>
+        <div><dt>Barbero</dt><dd>{{ selectedBarber()?.name }}</dd></div>
+        <div><dt>Fecha</dt><dd>{{ form().appointmentDate | date:'EEEE, d MMMM · h:mm a':'America/Bogota':'es-CO' }}</dd></div>
+        <div><dt>A nombre de</dt><dd>{{ form().name }}</dd></div>
+      </dl>
+      <div class="modal-actions"><button type="button" class="secondary" (click)="confirmationOpen.set(false)">Volver</button><button type="button" (click)="confirm()" [disabled]="submitting()">{{ submitting() ? 'Confirmando…' : 'Confirmar cita' }}</button></div>
+    </section>
+  </div>
+}
+
+@if (policyOpen()) {
+  <div class="modal-backdrop" (click)="policyOpen.set(false)">
+    <section class="modal policy" role="dialog" aria-modal="true" aria-labelledby="policy-title" (click)="$event.stopPropagation()">
+      <span class="eyebrow">Privacidad</span><h2 id="policy-title">Política de tratamiento de datos</h2>
+      <p><strong>Responsable:</strong> {{ config()!.business.name }}.</p>
+      <p><strong>Contacto:</strong> {{ config()!.business.privacyEmail || 'Consulta directamente con el establecimiento' }} @if (config()!.business.privacyPhone) { · {{ config()!.business.privacyPhone }} }</p>
+      <p>Recolectamos nombre, teléfono y email para crear, confirmar, modificar o cancelar citas, comunicarnos sobre el servicio y mantener el historial necesario para la atención. No usamos estos datos para publicidad sin una autorización separada.</p>
+      <p>Puedes conocer, actualizar y rectificar tus datos; solicitar prueba de la autorización; pedir información sobre su uso; presentar quejas ante la SIC después de agotar el trámite interno; revocar la autorización o solicitar la supresión cuando proceda; y acceder gratuitamente a tus datos.</p>
+      <p>Conservaremos la información durante la relación de servicio y el tiempo necesario para atender obligaciones legales o reclamaciones, aplicando medidas de acceso restringido y seguridad.</p>
+      <p>Para ejercer tus derechos, envía una solicitud al correo o teléfono indicado, identificándote y explicando tu petición. El responsable atenderá consultas y reclamos conforme a los términos de la Ley 1581 de 2012.</p>
+      <p><strong>Vigencia:</strong> desde el 22 de junio de 2026. La base de datos permanecerá vigente mientras el establecimiento preste sus servicios y durante los periodos legales aplicables.</p>
+      <button type="button" (click)="policyOpen.set(false)">Entendido</button>
+    </section>
+  </div>
+}

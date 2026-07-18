@@ -1,0 +1,83 @@
+<section class="form-dialog">
+  <header>
+    <span class="dialog-mark"><fa-icon [icon]="icon" /></span>
+    <span class="eyebrow">Agenda</span>
+    <h2>{{ data.appointment ? 'Editar cita' : 'Nueva cita' }}</h2>
+    <p>Selecciona cliente, barbero, servicio y estado de la visita.</p>
+  </header>
+
+  <form (submit)="submit(); $event.preventDefault()">
+    <div class="two-col">
+      <label>
+        Cliente
+        <select [formField]="appointmentForm.clientId">
+          <option value="">Seleccionar</option>
+          @for (client of data.clients; track client.id) {
+            <option [value]="client.id">{{ client.name }}</option>
+          }
+        </select>
+      </label>
+      <label>
+        Barbero
+        <select [formField]="appointmentForm.barberId" (change)="onBarberChange($any($event.target).value)">
+          <option value="">Seleccionar</option>
+          @for (barber of data.barbers; track barber.id) {
+            <option [value]="barber.id">{{ barber.name }}</option>
+          }
+        </select>
+      </label>
+    </div>
+
+    <label>
+      Servicio
+      <select [formField]="appointmentForm.serviceId" (change)="onServiceChange($any($event.target).value)">
+        <option value="">Seleccionar</option>
+        @for (service of data.services; track service.id) {
+          <option [value]="service.id">{{ service.name }}</option>
+        }
+      </select>
+    </label>
+
+    <div class="two-col">
+      <label>Fecha<input type="date" [value]="date()" (change)="onDateChange($event)" /></label>
+      <label>Precio<input type="number" [formField]="appointmentForm.price" /></label>
+    </div>
+
+    <section class="availability">
+      <span>Horarios disponibles</span>
+      <div class="slots" aria-live="polite">
+        @if (loadingSlots()) {
+          <small>Consultando disponibilidad...</small>
+        } @else if (slotError()) {
+          <small class="error">{{ slotError() }}</small>
+        } @else if (!model().barberId || !model().serviceId) {
+          <small>Selecciona barbero y servicio para ver horarios.</small>
+        } @else if (slots().length) {
+          @for (slot of slots(); track slot) {
+            <button type="button" class="slot" [class.selected]="model().appointmentDate === slot" (click)="selectSlot(slot)">
+              {{ slot | date:'h:mm a':'America/Bogota':'es-CO' }}
+            </button>
+          }
+        } @else {
+          <small>No hay horarios libres para esta fecha.</small>
+        }
+      </div>
+    </section>
+
+    <label>
+      Estado
+      <select [formField]="appointmentForm.status">
+        <option value="pending">Pendiente</option>
+        <option value="confirmed">Confirmada</option>
+        <option value="completed">Completada</option>
+        <option value="cancelled">Cancelada</option>
+      </select>
+    </label>
+    <label>Notas<textarea rows="3" [formField]="appointmentForm.notes"></textarea></label>
+
+    <div class="dialog-actions">
+      <button type="button" class="secondary" (click)="close()">Cancelar</button>
+      <button type="submit" [disabled]="!appointmentForm().valid() || !model().appointmentDate">Guardar</button>
+    </div>
+  </form>
+</section>
